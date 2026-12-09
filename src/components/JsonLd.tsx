@@ -6,7 +6,7 @@ export default function JsonLd() {
     "@type": "SoftwareApplication",
     "name": "Safegram",
     "alternateName": ["Safegram Messenger", "Safegram Telegram", "Safegram App"],
-    "operatingSystem": "Android",
+    "operatingSystem": "Android, iOS",
     "applicationCategory": "CommunicationApplication",
     "offers": {
       "@type": "Offer",
@@ -22,8 +22,14 @@ export default function JsonLd() {
     "keywords": "Safegram, Telegram, Telegram client, Telegram messenger, Safegram telegram, Telegram uzbekistan, telegram skachat, telegram yuklab olish, android telegram, telegram yangi versiya, xavfsiz telegram",
     "author": {
       "@type": "Organization",
-      "name": "Safegram Security Lab",
-      "url": SITE_CONFIG.url
+      "name": SITE_CONFIG.company.legalName,
+      "url": SITE_CONFIG.url,
+      "email": SITE_CONFIG.company.email,
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": SITE_CONFIG.company.city,
+        "addressCountry": "UZ"
+      }
     },
     "softwareVersion": "1.0.0",
     "downloadUrl": SITE_CONFIG.playStoreUrl

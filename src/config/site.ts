@@ -8,4 +8,10 @@ export const SITE_CONFIG = {
     process.env.NEXT_PUBLIC_PLAY_STORE_URL ||
     "https://play.google.com/store/apps/details?id=org.safegram.tilav",
   packageId: "org.safegram.tilav",
+  company: {
+    legalName: "TILAV LLC",
+    city: "Muborak",
+    country: "Uzbekistan",
+    email: "info@safegram.uz",
+  },
 };

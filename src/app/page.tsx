@@ -1,5 +1,6 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { SITE_CONFIG } from "@/config/site";
 
 export default function Home() {
   return (
@@ -27,7 +28,7 @@ export default function Home() {
             Safegram — bu foydalanuvchilarning shaxsiy yozishmalari, fayllari va ma'lumotlarini ishonchli himoya qilishga qaratilgan zamonaviy aloqa ilovasi. Ilova orqali do'stlaringiz va yaqinlaringiz bilan cheksiz matnli xabarlar, yuqori sifatli ovozli va video xabarlar almashishingiz, shuningdek, katta hajmdagi hujjatlarni bir zumda yuborishingiz mumkin.
           </p>
           <p>
-            Ilova tezkor ishlash uchun optimallashtirilgan bo'lib, internet trafigini tejaydi va barcha turdagi Android qurilmalarida qotmasdan silliq ishlaydi.
+            Ilova tezkor ishlash uchun optimallashtirilgan bo&apos;lib, internet trafigini tejaydi va Android hamda iOS qurilmalarida qotmasdan silliq ishlaydi.
           </p>
         </section>
 
@@ -75,6 +76,44 @@ export default function Home() {
           <p>
             Safegram foydalanuvchilarining shaxsiy yozishmalarini hech qanday reklama beruvchilarga yoki uchinchi shaxslarga taqdim etmaydi. Ilova ichida bezovta qiluvchi bannerlar, spam yoki kuzatuvchi tijoriy modullar mavjud emas.
           </p>
+        </section>
+
+        {/* Section 5: Ishlab chiqaruvchi va rasmiy ma'lumotlar */}
+        <section className="space-y-4 border-t border-white/10 pt-10">
+          <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+            Ishlab chiqaruvchi va Rasmiy Aloqa (Publisher Information)
+          </h2>
+          <p className="text-gray-300">
+            Safegram ilovasi <strong>{SITE_CONFIG.company.legalName}</strong> kompaniyasi tomonidan ishlab chiqilgan va qo&apos;llab-quvvatlanadi.{" "}
+            <span className="text-gray-400">
+              (Safegram is an official product developed and operated by {SITE_CONFIG.company.legalName}.)
+            </span>
+          </p>
+          <div className="rounded-xl border border-white/10 bg-white/[0.02] p-5 space-y-2 text-sm">
+            <p>
+              <span className="text-gray-400">Yuridik shaxs (Legal Entity):</span>{" "}
+              <strong className="text-white">{SITE_CONFIG.company.legalName}</strong>
+            </p>
+            <p>
+              <span className="text-gray-400">Manzil (Location):</span>{" "}
+              <span className="text-white">
+                {SITE_CONFIG.company.city}, {SITE_CONFIG.company.country}
+              </span>
+            </p>
+            <p>
+              <span className="text-gray-400">Rasmiy pochta (Support Email):</span>{" "}
+              <a
+                href={`mailto:${SITE_CONFIG.company.email}`}
+                className="font-mono text-emerald-400 hover:text-emerald-300 underline underline-offset-2"
+              >
+                {SITE_CONFIG.company.email}
+              </a>
+            </p>
+            <p>
+              <span className="text-gray-400">Rasmiy veb-sayt (Website):</span>{" "}
+              <span className="font-mono text-white">{SITE_CONFIG.url}</span>
+            </p>
+          </div>
         </section>
 
       </main>

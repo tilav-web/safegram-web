@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { ArrowLeft, ShieldCheck } from "lucide-react";
 import type { Metadata } from "next";
+import { SITE_CONFIG } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: "Maxfiylik Siyosati (Privacy Policy) | Safegram",
+  title: "Maxfiylik Siyosati (Privacy Policy)",
   description: "Safegram ilovasining maxfiylik siyosati va foydalanuvchi ma'lumotlarini himoya qilish tamoyillari.",
 };
 
@@ -31,7 +32,7 @@ export default function PrivacyPage() {
             Maxfiylik Siyosati (Privacy Policy)
           </h1>
           <p className="text-sm text-gray-400 mt-2">
-            Oxirgi yangilanish: 2026-yil 7-noyabr
+            Oxirgi yangilanish: 2026-yil 9-dekabr • {SITE_CONFIG.company.legalName}
           </p>
         </div>
 
@@ -40,7 +41,7 @@ export default function PrivacyPage() {
           <section className="space-y-2">
             <h2 className="text-xl font-bold text-white">1. Kirish va Umumiy Qoidalar</h2>
             <p>
-              Safegram ("biz", "bizning ilova") foydalanuvchilarning shaxsiy ma'lumotlari daxlsizligi va xavfsizligini birlamchi qadriyat deb biladi. Ushbu Maxfiylik Siyosati Safegram Android ilovasidan foydalanish jarayonida ma'lumotlar qay tartibda himoyalanishini belgilaydi.
+              Safegram (<strong>{SITE_CONFIG.company.legalName}</strong> tomonidan ishlab chiqilgan ilova, &quot;biz&quot;, &quot;bizning ilova&quot;) foydalanuvchilarning shaxsiy ma&apos;lumotlari daxlsizligi va xavfsizligini birlamchi qadriyat deb biladi. Ushbu Maxfiylik Siyosati Safegram (Android va iOS) ilovalaridan foydalanish jarayonida ma&apos;lumotlar qay tartibda himoyalanishini belgilaydi.
             </p>
           </section>
 
@@ -66,14 +67,22 @@ export default function PrivacyPage() {
           </section>
 
           <section className="space-y-2">
-            <h2 className="text-xl font-bold text-white">5. Bog'lanish</h2>
+            <h2 className="text-xl font-bold text-white">5. Bog&apos;lanish (Contact Information)</h2>
             <p>
-              Maxfiylik siyosatiga oid savollar va takliflar bo'lsa, quyidagi rasmiy aloqa kanallari orqali bog'lanishingiz mumkin:
+              Maxfiylik siyosatiga oid savollar va takliflar bo&apos;lsa, quyidagi rasmiy aloqa kanallari orqali bog&apos;lanishingiz mumkin:
             </p>
-            <p className="font-mono text-emerald-400">
-              Email: support@safegram.uz <br />
-              Rasmiy portal: https://safegram.uz
-            </p>
+            <div className="font-mono text-sm space-y-1">
+              <p className="text-white">
+                Company: {SITE_CONFIG.company.legalName} ({SITE_CONFIG.company.city}, {SITE_CONFIG.company.country})
+              </p>
+              <p className="text-emerald-400">
+                Email:{" "}
+                <a href={`mailto:${SITE_CONFIG.company.email}`} className="underline underline-offset-2">
+                  {SITE_CONFIG.company.email}
+                </a>
+              </p>
+              <p className="text-emerald-400">Portal: {SITE_CONFIG.url}</p>
+            </div>
           </section>
         </div>
 

@@ -44,9 +44,9 @@ export const metadata: Metadata = {
     "Xavfsiz messenjer",
     "Kiberxavfsizlik ilovasi",
   ],
-  authors: [{ name: "Safegram Security Lab", url: SITE_CONFIG.url }],
-  creator: "Safegram Security Lab",
-  publisher: "Safegram Security Lab",
+  authors: [{ name: SITE_CONFIG.company.legalName, url: SITE_CONFIG.url }],
+  creator: SITE_CONFIG.company.legalName,
+  publisher: SITE_CONFIG.company.legalName,
   formatDetection: {
     email: false,
     address: false,
